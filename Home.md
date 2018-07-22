@@ -8,10 +8,10 @@ Welcome to the Pragma wiki! Here, you'll find guides, tips and tricks about the 
 - [Documenting Pragma APIs](#)
 - [Versioning Pragma APIs](#)
 
-## Tips and tricks
+## How-tos
 
-- [Headless API resources](#)
-- [Authorizing resource creation](#)
-- [Validating query parameters](#)
-- [Conditional validation](#)
-- [Implementing DB transactions](#)
+- [How to: Headless API resources](#)
+- [How to: Authorize resource creation](#)
+- [How to: Validate query parameters](#)
+- [How to: Write conditional validations](#)
+- [How to: Implement DB transactions](#)
