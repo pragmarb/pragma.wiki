@@ -17,3 +17,4 @@ Welcome to the Pragma wiki! Here, you'll find guides, tips and tricks about the 
 - [Wrapping operations in DB transactions](#)
 - [Authenticating users with JWT](#)
 - [Attaching custom metadata to resources](#)
+- [Running logic when an attribute is changed](#)
