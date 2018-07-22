@@ -15,5 +15,5 @@ Welcome to the Pragma wiki! Here, you'll find guides, tips and tricks about the 
 - [Validating query parameters](#)
 - [Writing conditional validations](#)
 - [Wrapping operations in DB transactions](#)
-- [Authenticating users](#)
+- [Authenticating users with JWT](#)
 - [Attaching metadata to any resource](#)
