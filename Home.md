@@ -16,4 +16,4 @@ Welcome to the Pragma wiki! Here, you'll find guides, tips and tricks about the 
 - [Writing conditional validations](#)
 - [Wrapping operations in DB transactions](#)
 - [Authenticating users with JWT](#)
-- [Attaching custom metadata to a resource](#)
+- [Attaching custom metadata to resources](#)
