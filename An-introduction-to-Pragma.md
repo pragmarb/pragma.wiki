@@ -51,6 +51,10 @@ the basic functionality for building a RESTful HTTP API. These are:
   models to JSON for exposure to external clients. They provide support for pagination, collections,
   conditional rendering and much more and are easily extensible.
 
+In Pragma, operations, policies, contracts and decorators make up _resources_. A resource represents
+a domain model in your API (e.g. Article, User, Project) and exposes all the operations and
+information an API client needs to interact with the domain model.
+
 These four components can be used separately if you wish, but usually they come wrapped by a main
 **[Pragma](https://github.com/pragmarb/pragma)** component which integrates them and also provides
 highly extensible and customizable default implementations of the five CRUD operations (Index, Show,
@@ -60,3 +64,9 @@ There are more optional components that extend Pragma's behavior with new featur
 specific Web frameworks, Stripe-style API versioning or the ability to interact with other Pragma
 APIs. Some of these are stable while others are in active development. We suggest taking a look at
 the [pragmarb](https://github.com/pragmarb) GitHub organization for a list of all components.
+
+## What's next?
+
+Now that you understand the fundamentals of Pragma, it's time to dive into the code! Move on to
+[Your first Pragma API](https://github.com/pragmarb/pragma/wiki/Your-first-Pragma-API) to build a
+basic CRUD API with Pragma.
