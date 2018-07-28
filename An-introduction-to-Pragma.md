@@ -51,9 +51,9 @@ the basic functionality for building a RESTful HTTP API. These are:
   models to JSON for exposure to external clients. They provide support for pagination, collections,
   conditional rendering and much more and are easily extensible.
 
-In Pragma, operations, policies, contracts and decorators make up _resources_. A resource represents
-a domain model in your API (e.g. Article, User, Project) and exposes all the operations and
-information an API client needs to interact with the domain model.
+In Pragma, operations, policies, contracts and decorators make up **resources**. A resource (also
+called "API resource") represents a domain model in your API (e.g. Article, User, Project) and
+exposes all the information and behavior an API client needs to interact with the domain model.
 
 These four components can be used separately if you wish, but usually they come wrapped by a main
 **[Pragma](https://github.com/pragmarb/pragma)** component which integrates them and also provides
