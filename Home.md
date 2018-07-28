@@ -7,7 +7,7 @@ Welcome to the Pragma wiki! Here, you'll find guides, tips and tricks about the 
 - [Documenting Pragma APIs](#)
 - [Versioning Pragma APIs](#)
 - [Debugging Pragma](https://github.com/pragmarb/pragma/wiki/Debugging-Pragma)
-- [Building microservices with Pragma](#)
+- [Microservices with Pragma](#)
 
 ## How-Tos
 
