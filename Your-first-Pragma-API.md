@@ -83,6 +83,7 @@ app has a `User` model with a `role` attribute which is either `writer` or `admi
 Let's open our policy and enter the following (no worries, we're going to explain all of this):
 
 ```ruby
+# app/resources/api/v1/article/policy.rb
 module API
   module V1
     module Article
@@ -138,6 +139,77 @@ Pragma::Policy used to be just an extension of Pundit!
 
 ## Decorators
 
+Now that we have our policy, let's take care of our decorators.
+
+As you can see from the file structure, each resource has two decorators by default: a collection
+decorator and an instance decorator. As you can imagine, the instance decorator converts a
+single article to JSON, while the collection decorator works on collections. This distinction is
+necessary because collections will usually include additional metadata about pagination and so on.
+
+This is what our instance decorator for the `Article` resource might look like:
+
+```ruby
+# app/resources/api/v1/article/decorator/instance.rb
+module API
+  module V1
+    module Article
+      module Decorator
+        class Instance < Pragma::Decorator::Base
+          include Pragma::Decorator::Type
+
+          property :id
+          property :title
+          property :body
+          property :published
+        end
+      end
+    end
+  end
+end
+```
+
+This should be pretty simple to understand: the `Pragma::Decorator::Type` module is a small mixin
+that will add a `type` property to your resource's JSON representation. This property contains a
+machine-readable name for the resource type, so that clients can easily understand what kind of
+resource they're dealing with. In this case, `type` will be `article`.
+
+The `property` definitions simply tell the decorator that the `id`, `title`, `body` and `published`
+property should all be exposed to the API clients.
+
+Now, let's define our collection decorator:
+
+```ruby
+# app/resources/api/v1/article/decorator/collection.rb
+module API
+  module V1
+    module Article
+      module Decorator
+        class Collection < Pragma::Decorator::Base
+          include Pragma::Decorator::Type
+          include Pragma::Decorator::Collection
+          include Pragma::Decorator::Pagination
+
+          decorate_with Instance
+        end
+      end
+    end
+  end
+end
+```
+
+There's a bit more stuff going on here.
+
+First of all, we're requiring the same `Type` module as in the instance decorator, but this time
+`type` will be `list` (a language-agnostic version of  `array`).
+
+Then, we're also including `Collection` and `Pagination`, which will, respectively, wrap the
+collection's entries in a `data` property and add pagination metadata at the root level.
+
+Finally, we're telling the decorator that our instance decorator is called `Instance` and should be
+used to decorate our collection's entries.
+
 ## Contracts
 
 ## Operations
+
+## Additional documentation
