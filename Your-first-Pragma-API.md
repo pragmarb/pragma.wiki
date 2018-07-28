@@ -344,6 +344,35 @@ These operations are very powerful: they can be customized to suit your needs an
 extended with your own business/presentation logic. To find out more, we encourage you to read their
 source code and the rest of the guides in this wiki.
 
+But wait, aren't we forgetting something? Our `Article` model has an `author` property which must be
+filled with the user creating the aticle in order for authorization to work properly. In order to do
+that, we can add a new step to the `Create` operation:
+
+```ruby
+# app/resources/api/v1/article/operation/create.rb
+module API
+  module V1
+    module Article
+      module Operation
+        class Create < Pragma::Operation::Create
+          step :set_author!, after: 'contract.default.validate'
+
+          def set_author!(model:, current_user:, **)
+            model.author = current_user
+          end
+        end
+      end
+    end
+  end
+end
+```
+
+There is a lot going on here, but basically what we're doing is defining a new step for the
+operation that will run after the contract validates successfully (and before the record is saved).
+This step will set the model's `author` property to the value of `current_user`.
+
+If you wonder how `current_user` is set, just read below!
+
 ## Integrating with Rails
 
 Our resource is now ready, but how do we expose it in our Rails app and allow people to make actual
@@ -368,6 +397,21 @@ module API
   module V1
     class ArticlesController < ApplicationController
       include Pragma::Rails::ResourceController
+
+      before_action :authenticate_user, except: %i(index show)
+
+      private
+
+      def authenticate_user
+        unless current_user
+          head :unauthorized
+          return false
+        end
+      end
+
+      def current_user
+        User.find_by(auth_token: request.headers['X-Auth-Token'])
+      end
     end
   end
 end
@@ -376,6 +420,11 @@ end
 The `Pragma::Rails::ResourceController` module maps the controller's actions to the respective
 Pragma operations, taking care of forwarding any input from the HTTP requests and responding with
 the result of the operation.
+
+Note that we're also defining some very simple (and insecure!) authentication logic for the sake of
+this example. Pragma assumes you have a `current_user` method in your controller that returns a user
+which will be forward to the operation, so we need to define this method in our controller. You can
+read more about this in the [Pragma::Rails documentation](https://github.com/pragmarb/pragma-rails).
 
 Finally, you need to define the routes for your new controller:
 
@@ -400,3 +449,5 @@ That's it! You can now boot your Rails server and start playing with your new AP
 - [Pragma::Decorator](https://github.com/pragmarb/pragma-decorator)
 - [Pragma::Contract](https://github.com/pragmarb/pragma-contract)
 - [Pragma::Operation](https://github.com/pragmarb/pragma-operation)
+- [Pragma](https://github.com/pragmarb/pragma)
+- [Pragma::Rails](https://github.com/pragmarb/pragma-rails)
