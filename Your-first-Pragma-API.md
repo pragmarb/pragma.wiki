@@ -5,12 +5,9 @@ Here are our business requirements:
 
 - An article has an author, title, body and a "published" boolean flag.
 - The blog has multiple users.
-- Users can be writers or admins.
 - All users can view all published articles.
 - Writers can see articles they have authored, even if not published.
 - Writers can only edit and delete their own articles.
-- Admins can see all articles.
-- Admins can edit and delete all articles.
 
 We will first implement the API resource with plain Pragma and then see how we can expose it in a
 Rails application with [Pragma::Rails](https://github.com/pragmarb/pragma-rails). For the purpose of
@@ -76,9 +73,8 @@ For the time being you can leave all files blank, we're going to fill them later
 The first component we're going to configure for the `Article` resource is the policy. As mentioned
 in the introduction, policies authorize operations that users want to perform on your API resources.
 
-As far as authorization goes, we said that all users can see all articles, writers can edit/delete
-their own articles only, and admins have full control over all articles. We're going to assume your
-app has a `User` model with a `role` attribute which is either `writer` or `admin`.
+As far as authorization goes, we said that all users can see all articles, and that they can
+edit/delete their own articles only.
 
 Let's open our policy and enter the following (no worries, we're going to explain all of this):
 
