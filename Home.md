@@ -2,8 +2,8 @@ Welcome to the Pragma wiki! Here, you'll find guides, tips and tricks about the 
 
 ## Guides
 
-- [An introduction to Pragma](#)
-- [Your first Pragma API](#)
+- [An introduction to Pragma](https://github.com/pragmarb/pragma/wiki/An-introduction-to-Pragma)
+- [Your first Pragma API](https://github.com/pragmarb/pragma/wiki/Your-first-Pragma-API)
 - [Building microservices with Pragma](#)
 - [Documenting Pragma APIs](#)
 - [Versioning Pragma APIs](#)
