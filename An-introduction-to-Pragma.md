@@ -1,5 +1,3 @@
-# An introduction to Pragma
-
 Welcome, we're glad to have you here! This guide is a short introduction to Pragma and its different
 parts. By the end of it, you should have a good grasp of the goals and fundamentals of Pragma.
 
