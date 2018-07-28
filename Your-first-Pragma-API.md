@@ -371,7 +371,11 @@ There is a lot going on here, but basically what we're doing is defining a new s
 operation that will run after the contract validates successfully (and before the record is saved).
 This step will set the model's `author` property to the value of `current_user`.
 
-If you wonder how `current_user` is set, just read below!
+The Operation API is actually very powerful and a big shift in how developers usually reason about
+business logic, so you're encouraged to read more about it in the [Pragma::Operation documentation](https://github.com/pragmarb/pragma-operation)
+and the rest of these guides.
+
+If you're wondering how `current_user` is passed to the operation, just read below!
 
 ## Integrating with Rails
 
@@ -444,6 +448,11 @@ end
 That's it! You can now boot your Rails server and start playing with your new API!
 
 ## What's next?
+
+Congratulations! Now you have your first fully working API built with Pragma. There's a lot more
+ground to cover, but before continuing with the guides it's strongly recommended that you read the
+documentation of the individual components we have used in this guide, to get a sense of how
+powerful they are and how it all fits together:
 
 - [Pragma::Policy](https://github.com/pragmarb/pragma-policy)
 - [Pragma::Decorator](https://github.com/pragmarb/pragma-decorator)
