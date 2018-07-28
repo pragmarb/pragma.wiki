@@ -263,7 +263,7 @@ module API
 end
 ```
 
-THe `Base` contract only defines three properties: `title`, `body` and `published`. The `type`
+The `Base` contract only defines three properties: `title`, `body` and `published`. The `type`
 option defines the type of the property for coercion. You can see that `title` and `body` are
 strings while `published` is a boolean. There are many different types, you can see them all in the
 [Dry::Types](http://dry-rb.org/gems/dry-types/built-in-types/) documentation (Pragma::Contract uses
@@ -273,11 +273,134 @@ The `validation` block defines the validation rules that will be applied to the 
 case, we're expecting `title` and `body` to be filled. This syntax comes from [Dry::Validation](http://dry-rb.org/gems/dry-validation/)
 and is very powerful, allowing you to define complex validation logic in a highly maintainable way.
 
-The `Create` and `Update` contract are empty, which means they will just inherit the behavior of
+The `Create` and `Update` contracts are empty, which means they will just inherit the behavior of
 `Base`.
 
 ## Operations
 
+The last step in creating our resource is defining some operations for it. Luckily, the [pragma](https://github.com/pragmarb/pragma)
+gem comes with default CRUD operations that we can simply inherit from to get all the functionality
+we need. In order to implement the Article API endpoints, here's all we need to do:
+
+```ruby
+# app/resources/api/v1/article/operation/index.rb
+module API
+  module V1
+    module Article
+      module Operation
+        class Index < Pragma::Operation::Index
+        end
+      end
+    end
+  end
+end
+
+# app/resources/api/v1/article/operation/show.rb
+module API
+  module V1
+    module Article
+      module Operation
+        class Show < Pragma::Operation::Show
+        end
+      end
+    end
+  end
+end
+
+# app/resources/api/v1/article/operation/create.rb
+module API
+  module V1
+    module Article
+      module Operation
+        class Create < Pragma::Operation::Create
+        end
+      end
+    end
+  end
+end
+
+# app/resources/api/v1/article/operation/update.rb
+module API
+  module V1
+    module Article
+      module Operation
+        class Update < Pragma::Operation::Update
+        end
+      end
+    end
+  end
+end
+
+# app/resources/api/v1/article/operation/destroy.rb
+module API
+  module V1
+    module Article
+      module Operation
+        class Destroy < Pragma::Operation::Destroy
+        end
+      end
+    end
+  end
+end
+```
+
+These operations are very powerful: they can be customized to suit your needs and they can be
+extended with your own business/presentation logic. To find out more, we encourage you to read their
+source code and the rest of the guides in this wiki.
+
 ## Integrating with Rails
 
-## Additional documentation
+Our resource is now ready, but how do we expose it in our Rails app and allow people to make actual
+HTTP requests?
+
+In order to do that, you need to install the `pragma-rails` gem, which can replace `pragma` in your
+`Gemfile`:
+
+```ruby
+# before
+gem 'pragma'
+
+# after
+gem 'pragma-rails'
+```
+
+Once the gem is installed, all you need to do is create a controller for the API resource:
+
+```ruby
+# app/controllers/api/v1/articles_controller.rb
+module API
+  module V1
+    class ArticlesController < ApplicationController
+      include Pragma::Rails::ResourceController
+    end
+  end
+end
+```
+
+The `Pragma::Rails::ResourceController` module maps the controller's actions to the respective
+Pragma operations, taking care of forwarding any input from the HTTP requests and responding with
+the result of the operation.
+
+Finally, you need to define the routes for your new controller:
+
+```ruby
+# config/routes.rb
+Rails.application.routes.draw do
+  # ...
+
+  namespace :api do
+    namespace :v1 do
+      resources :articles, only: %i(index show create update destroy)
+    end
+  end
+end
+```
+
+That's it! You can now boot your Rails server and start playing with your new API!
+
+## What's next?
+
+- [Pragma::Policy](https://github.com/pragmarb/pragma-policy)
+- [Pragma::Decorator](https://github.com/pragmarb/pragma-decorator)
+- [Pragma::Contract](https://github.com/pragmarb/pragma-contract)
+- [Pragma::Operation](https://github.com/pragmarb/pragma-operation)
