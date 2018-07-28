@@ -210,6 +210,74 @@ used to decorate our collection's entries.
 
 ## Contracts
 
+Let's move on to the contracts now. As you see, there are three contracts in your usual resource:
+the `Create` and `Update` contracts are used in the respective operations and they both inherit from
+the `Base` contract which contains shared properties and validation logic.
+
+Our `Article` resource is pretty simple, so we're going to define all three contracts together and
+then explain them briefly:
+
+```ruby
+# app/resources/api/v1/article/contract/base.rb
+module API
+  module V1
+    module Article
+      module Contract
+        class Base < Pragma::Contract::Base
+          property :title, type: coercible(:string)
+          property :body, type: coercible(:string)
+          property :published, type: form(:bool)
+
+          validation do
+            required(:title).filled
+            required(:body).filled
+          end
+        end
+      end
+    end
+  end
+end
+
+# app/resources/api/v1/article/contract/create.rb
+module API
+  module V1
+    module Article
+      module Contract
+        class Create < Base
+        end
+      end
+    end
+  end
+end
+
+# app/resources/api/v1/article/contract/update.rb
+module API
+  module V1
+    module Article
+      module Contract
+        class Update < Base
+        end
+      end
+    end
+  end
+end
+```
+
+THe `Base` contract only defines three properties: `title`, `body` and `published`. The `type`
+option defines the type of the property for coercion. You can see that `title` and `body` are
+strings while `published` is a boolean. There are many different types, you can see them all in the
+[Dry::Types](http://dry-rb.org/gems/dry-types/built-in-types/) documentation (Pragma::Contract uses
+Dry::Types under the hood).
+
+The `validation` block defines the validation rules that will be applied to the properties. In this
+case, we're expecting `title` and `body` to be filled. This syntax comes from [Dry::Validation](http://dry-rb.org/gems/dry-validation/)
+and is very powerful, allowing you to define complex validation logic in a highly maintainable way.
+
+The `Create` and `Update` contract are empty, which means they will just inherit the behavior of
+`Base`.
+
 ## Operations
+
+## Integrating with Rails
 
 ## Additional documentation
