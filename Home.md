@@ -18,4 +18,4 @@ Welcome to the Pragma wiki! Here, you'll find guides, tips and tricks about the 
 - [Wrapping operations in DB transactions](#)
 - [Authenticating users with JWT](#)
 - [Attaching custom metadata](#)
-- [Detecting property changes](#)
+- [Detecting property changes](https://github.com/pragmarb/pragma/wiki/Detecting-property-changes)
