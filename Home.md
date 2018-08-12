@@ -11,7 +11,7 @@ Welcome to the Pragma wiki! Here, you'll find guides, tips and tricks about the 
 
 ## How-Tos
 
-- [Designing headless resources](#)
+- [Designing headless resources](https://github.com/pragmarb/pragma/wiki/Designing-headless-resources)
 - [Authorizing resource creation](#)
 - [Validating query parameters](#)
 - [Writing conditional validations](#)
