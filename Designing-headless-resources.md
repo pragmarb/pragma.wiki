@@ -63,8 +63,8 @@ module API
     module DataExport
       module Contract
         class Create < Pragma::Contract::Base
-          property :from, type: form(:date)
-          property :to, type: form(:date)
+          property :from, type: params(:date)
+          property :to, type: params(:date)
 
           validation do
             required(:from).filled
