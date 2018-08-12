@@ -4,4 +4,32 @@ accomplish it with your ORM, so we're not going to explore that scenario. Howeve
 you can also detect when a property is being changed _before_ saving, by calling the `#changed?` 
 method.
 
-WIP: Need a good example.
+For example, when a user updates their password, we might want to send a hash of the password to a
+third-party service to ensure it's not a common password. Here's how we could accomplish that:
+
+```ruby
+# app/resources/api/v1/user/operation/update.rb
+module API
+  module V1
+    module User
+      module Operation
+        class Update < Pragma::Operation::Update
+          step :check_password_safety!, before: 'contract.default.save'
+          failure :handle_unsafe_password!, after: :check_password_safety!
+
+          def check_password_safety!(options)
+            return true unless options['contract.default'].changed?(:password)
+            PasswordChecker.(options['contract.default'].password)
+          end
+
+          def handle_unsafe_password!(options)
+            options['result.response'] = Pragma::Operation::Response::UnprocessableEntity.new(
+              errors: { password: ['is not safe'] },
+            )
+          end
+        end
+      end
+    end
+  end
+end
+```
