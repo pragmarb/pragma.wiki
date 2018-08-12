@@ -19,13 +19,13 @@ module API
 
           def check_password_safety!(options)
             return true unless options['contract.default'].changed?(:password)
-            PasswordChecker.(options['contract.default'].password)
+            PasswordChecker.safe_password?(options['contract.default'].password)
           end
 
           def handle_unsafe_password!(options)
             options['result.response'] = Pragma::Operation::Response::UnprocessableEntity.new(
               errors: { password: ['is not safe'] },
-            )
+            ).decorate_with(Pragma::Decorator::Error)
           end
         end
       end
@@ -33,3 +33,9 @@ module API
   end
 end
 ```
+
+As you can see, we are adding two new steps that will run just before `contract.default.save`, whose
+job is to detect whether the password was changed and, if it was, to call an external service to 
+check whether the new password is safe. The return value of the service is then used to determine
+whether to move to the failure track, which takes care of responding with an appropriate error 
+message.
