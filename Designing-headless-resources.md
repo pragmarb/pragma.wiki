@@ -95,9 +95,10 @@ end
 ```
 
 This is not the end though! By default, the `Create` operation will attempt to call `#save` on our
-model, which will fail since our model is headless. Instead, we said we want to enqueue a background
-job for delivering the data to the user, so we are going to replace the `contract.default.save` step
-of the operation with our own logic:
+model, which will fail since our model is headless. Instead, we said we want to _sync_ our contract
+and model (i.e. write the contract's data to the model), then enqueue a background job for
+delivering the data to the user, so we are going to replace the `contract.default.save` step of the
+operation with our own logic:
 
 ```ruby
 # app/resources/api/v1/data_export/operation/create.rb
@@ -108,7 +109,8 @@ module API
         class Create < Pragma::Operation::Create
           self['model.class'] = API::V1::DataExport::Model
 
-          success :enqueue_delivery!, replace: 'contract.default.save'
+          step Pragma::Macro::Contract::Persist(method: :sync), replace: 'contract.default.save'
+          success :enqueue_delivery!, after: 'contract.default.sync'
 
           def enqueue_delivery!(model:, **)
             # Example:
