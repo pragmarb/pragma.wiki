@@ -3,7 +3,7 @@ record. This has two practical outcomes:
 
 - The `#create?` action of your policies will always receive an empty record, so you don't have
   access to the parameters set by the user.
-- THe `#update?` action of your policies will always receive the record as it was _before_ the
+- The `#update?` action of your policies will always receive the record as it was _before_ the
   update, so you don't have access to the new parameters set by the user.
 
 In other words, you can't write code like this:
