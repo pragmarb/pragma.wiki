@@ -75,5 +75,5 @@ end
 
 This contract uses a [custom validation block](https://dry-rb.org/gems/dry-validation/custom-validation-blocks/)
 to check that the status is acceptable for the user's role. `current_user` is a virtual attribute
-that Pragma operations will automatically passed to the contract, and the `optional` rule is
+that Pragma operations will automatically pass to the contract, and the `optional` rule is
 required to trigger the custom validation block.
