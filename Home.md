@@ -13,7 +13,7 @@ Welcome to the Pragma wiki! Here, you'll find guides, tips and tricks about the 
 
 - [Designing headless resources](https://github.com/pragmarb/pragma/wiki/Designing-headless-resources)
 - [User-dependent validation](https://github.com/pragmarb/pragma/wiki/User-dependent-validation)
-- [Validating query parameters](#)
+- [Validating query parameters](https://github.com/pragmarb/pragma/wiki/Validating-query-parameters)
 - [Writing conditional validations](#)
 - [Wrapping operations in DB transactions](#)
 - [Authenticating users with JWT](#)
